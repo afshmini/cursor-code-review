@@ -1,0 +1,75 @@
+{
+  "name": "cursor-code-review",
+  "displayName": "Cursor Code Review Assistant",
+  "description": "AI-powered code review plugin for comparing branches and generating detailed reviews",
+  "version": "0.1.0",
+  "publisher": "afshmini",
+  "author": {
+    "name": "Afshmini",
+    "email": "afshmini@gmail.com"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Code Reviewers"
+  ],
+  "activationEvents": [
+    "onCommand:cursorCodeReview.startReview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursorCodeReview.startReview",
+        "title": "Start Code Review",
+        "category": "Code Review"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "cursorCodeReview.startReview"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "cursorCodeReview.startReview",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {
+    "simple-git": "^3.20.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/afshmini/cursor-code-review.git"
+  },
+  "keywords": [
+    "cursor",
+    "code-review",
+    "ai",
+    "git",
+    "branch-comparison"
+  ]
+}
+
