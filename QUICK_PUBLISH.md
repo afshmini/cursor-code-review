@@ -127,13 +127,14 @@ When you make changes:
 
 ---
 
-## Optional: Add Icon
+## Icon
 
-Your `package.json` references `icon.png`, but the file doesn't exist. This is optional, but recommended:
+Your extension is already configured with an icon:
+- ✅ `icon.png` exists in the root directory
+- ✅ `package.json` references `icon.png`
+- The icon will appear in the marketplace listing
 
-1. Create a 128x128 pixel PNG image
-2. Save it as `icon.png` in the root directory
-3. The icon will appear in the marketplace listing
+**Note**: The icon should be 128x128 pixels PNG format for best results.
 
 ---
 
