@@ -2,6 +2,11 @@
 
 This guide will help you publish your extension to the VS Code Marketplace, which Cursor can access since it's based on VS Code.
 
+> **✅ Already Configured**: Your `package.json` is already set up with:
+> - Publisher: `afshmini`
+> - Author: Afshmini (afshmini@gmail.com)
+> - Repository: https://github.com/afshmini/cursor-code-review
+
 ## Prerequisites
 
 1. **Microsoft Account**: You need a Microsoft account (or Azure DevOps account)
@@ -14,34 +19,30 @@ This guide will help you publish your extension to the VS Code Marketplace, whic
 2. Sign in with your Microsoft account
 3. Click "Create Publisher" or "New Publisher"
 4. Fill in:
-   - **Publisher ID**: Choose a unique identifier (e.g., `your-username` or `your-company-name`)
-   - **Publisher Name**: Your display name
-   - **Support URL**: (Optional) Your support/contact URL
+   - **Publisher ID**: `afshmini` (must match your package.json)
+   - **Publisher Name**: Your display name (e.g., "Afshmini")
+   - **Support URL**: (Optional) https://github.com/afshmini/cursor-code-review
 5. Accept the terms and create the publisher
 
-## Step 2: Update package.json
+## Step 2: Verify package.json
 
-Before publishing, update the following fields in `package.json`:
+Your `package.json` is already configured with:
 
-1. **Publisher**: Set `"publisher"` to your Publisher ID from Step 1
-2. **Author**: Update with your name and email
-3. **Repository**: Update the repository URL to your actual GitHub repository
-4. **Icon**: (Optional) Add an `icon.png` file (128x128 pixels) in the root directory
-
-Example:
 ```json
 {
-  "publisher": "your-publisher-id",
+  "publisher": "afshmini",
   "author": {
-    "name": "Your Name",
-    "email": "your.email@example.com"
+    "name": "Afshmini",
+    "email": "afshmini@gmail.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/cursor-code-review.git"
+    "url": "https://github.com/afshmini/cursor-code-review.git"
   }
 }
 ```
+
+**Note**: If you need to add an icon, create a 128x128 pixel PNG image and save it as `icon.png` in the root directory.
 
 ## Step 3: Install vsce (VS Code Extension Manager)
 
@@ -93,7 +94,7 @@ code --install-extension cursor-code-review-0.1.0.vsix
 
 1. Login to the marketplace:
    ```bash
-   vsce login <your-publisher-id>
+   vsce login afshmini
    ```
    When prompted, enter your Personal Access Token.
 
@@ -107,7 +108,7 @@ code --install-extension cursor-code-review-0.1.0.vsix
    ```
 
 3. The extension will be published and available at:
-   `https://marketplace.visualstudio.com/items?itemName=<publisher-id>.cursor-code-review`
+   `https://marketplace.visualstudio.com/items?itemName=afshmini.cursor-code-review`
 
 ### Option B: Manual Upload
 
@@ -148,7 +149,7 @@ Users can install your extension in Cursor:
 
 Or via command line:
 ```bash
-cursor --install-extension <publisher-id>.cursor-code-review
+cursor --install-extension afshmini.cursor-code-review
 ```
 
 ## Alternative: Share via GitHub
@@ -205,4 +206,5 @@ If you prefer not to publish to the marketplace, you can:
 ---
 
 **Note**: Since Cursor is based on VS Code, extensions published to the VS Code Marketplace should work in Cursor. However, if Cursor has its own marketplace in the future, you may need to publish there as well.
+
 

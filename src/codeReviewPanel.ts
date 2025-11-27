@@ -436,7 +436,7 @@ export class CodeReviewPanel {
             font-size: var(--vscode-font-size);
             color: var(--vscode-foreground);
             background-color: var(--vscode-editor-background);
-            padding: 20px;
+            padding: 24px;
             line-height: 1.6;
         }
 
@@ -447,17 +447,27 @@ export class CodeReviewPanel {
 
         h1 {
             color: var(--vscode-textLink-foreground);
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             border-bottom: 2px solid var(--vscode-panel-border);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--vscode-foreground);
         }
 
         .section {
             background-color: var(--vscode-editor-background);
             border: 1px solid var(--vscode-panel-border);
-            border-radius: 4px;
-            padding: 20px;
-            margin-bottom: 20px;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .form-group {
@@ -484,13 +494,14 @@ export class CodeReviewPanel {
 
         select, button, textarea {
             width: 100%;
-            padding: 8px 12px;
+            padding: 10px 14px;
             font-size: var(--vscode-font-size);
             border: 1px solid var(--vscode-input-border);
             background-color: var(--vscode-input-background);
             color: var(--vscode-input-foreground);
-            border-radius: 4px;
+            border-radius: 6px;
             font-family: var(--vscode-font-family);
+            transition: all 0.2s ease;
         }
 
         textarea {
@@ -512,17 +523,26 @@ export class CodeReviewPanel {
             border: none;
             cursor: pointer;
             font-weight: 600;
-            margin-top: 10px;
-            transition: opacity 0.2s;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        button:hover {
-            opacity: 0.8;
+        button:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
 
         button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none;
         }
 
         button.secondary {
@@ -569,9 +589,15 @@ export class CodeReviewPanel {
         .stat-card {
             background-color: var(--vscode-editor-background);
             border: 1px solid var(--vscode-panel-border);
-            border-radius: 4px;
-            padding: 15px;
+            border-radius: 8px;
+            padding: 18px;
             text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .stat-value {
@@ -589,8 +615,9 @@ export class CodeReviewPanel {
         .file-review {
             margin-bottom: 30px;
             border: 1px solid var(--vscode-panel-border);
-            border-radius: 4px;
+            border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .file-header {
@@ -665,8 +692,9 @@ export class CodeReviewPanel {
         .high-level-summary {
             background-color: var(--vscode-textBlockQuote-background);
             border-left: 4px solid var(--vscode-textLink-foreground);
-            padding: 15px;
+            padding: 18px;
             margin-bottom: 20px;
+            border-radius: 6px;
         }
 
         .summary-item {
@@ -713,10 +741,16 @@ export class CodeReviewPanel {
 
         .issue-item {
             margin-bottom: 20px;
-            padding: 12px;
+            padding: 16px;
             background-color: var(--vscode-editor-background);
             border-left: 4px solid;
-            border-radius: 4px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .issue-item:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .issue-item.critical {
@@ -747,18 +781,19 @@ export class CodeReviewPanel {
         }
 
         .fix-text {
-            padding: 8px;
+            padding: 12px;
             background-color: var(--vscode-textBlockQuote-background);
             border-left: 3px solid var(--vscode-textLink-foreground);
-            margin-top: 8px;
+            margin-top: 12px;
             font-size: 12px;
+            border-radius: 4px;
         }
 
         .code-comparison {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 15px 0;
+            gap: 16px;
+            margin: 16px 0;
         }
 
         @media (max-width: 800px) {
@@ -768,8 +803,9 @@ export class CodeReviewPanel {
         }
 
         .code-before, .code-after {
-            border-radius: 4px;
+            border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .code-before-header, .code-after-header {
@@ -792,12 +828,13 @@ export class CodeReviewPanel {
         .code-before-content, .code-after-content {
             background-color: var(--vscode-textCodeBlock-background);
             border: 1px solid var(--vscode-panel-border);
-            padding: 12px;
+            padding: 14px;
             font-family: var(--vscode-editor-font-family);
             font-size: 12px;
             overflow-x: auto;
             white-space: pre-wrap;
             word-break: break-all;
+            position: relative;
         }
 
         .code-before-content {
@@ -836,33 +873,37 @@ export class CodeReviewPanel {
         }
 
         .apply-fix-button {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            padding: 6px 12px;
+            margin-top: 10px;
+            padding: 4px 10px;
             background-color: #4caf50;
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             text-transform: uppercase;
-            transition: background-color 0.2s;
-            z-index: 10;
+            transition: all 0.2s ease;
+            width: auto;
+            display: inline-block;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
         }
 
-        .apply-fix-button:hover {
+        .apply-fix-button:hover:not(:disabled) {
             background-color: #45a049;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
         }
 
-        .apply-fix-button:active {
+        .apply-fix-button:active:not(:disabled) {
             background-color: #3d8b40;
+            transform: translateY(0);
         }
 
         .apply-fix-button:disabled {
             background-color: #cccccc;
             cursor: not-allowed;
+            transform: none;
         }
 
         .apply-fix-button.applying {
@@ -875,6 +916,14 @@ export class CodeReviewPanel {
 
         .code-after-header {
             position: relative;
+        }
+
+        .code-button-container {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 8px;
+            margin-top: 8px;
+            border-top: 1px solid var(--vscode-panel-border);
         }
 
         .branch-search-input {
@@ -917,8 +966,9 @@ export class CodeReviewPanel {
         .highlights {
             background-color: var(--vscode-textBlockQuote-background);
             border-left: 4px solid #4caf50;
-            padding: 15px;
+            padding: 18px;
             margin-top: 20px;
+            border-radius: 6px;
         }
 
         .highlights-title {
@@ -1646,11 +1696,11 @@ export class CodeReviewPanel {
                             </div>
                             <div class="code-after-wrapper">
                                 <div class="code-after">
-                                    <div class="code-after-header">
-                                        After
+                                    <div class="code-after-header">After</div>
+                                    <div class="code-after-content full-line-code">\${afterContent}</div>
+                                    <div class="code-button-container">
                                         <button id="\${applyButtonId}" class="apply-fix-button" data-issue="\${escapeHtmlAttribute(JSON.stringify(issue))}">Apply</button>
                                     </div>
-                                    <div class="code-after-content full-line-code">\${afterContent}</div>
                                 </div>
                             </div>
                         </div>
@@ -1665,11 +1715,11 @@ export class CodeReviewPanel {
                 } else if (issue.afterCode) {
                     codeComparison = \`
                         <div style="margin: 10px 0;">
-                            <div style="font-weight: 600; margin-bottom: 5px; color: #4caf50; position: relative;">
-                                Suggested Fix:
-                                <button id="\${applyButtonId}" class="apply-fix-button" data-issue="\${escapeHtmlAttribute(JSON.stringify(issue))}" style="position: absolute; right: 0; top: -2px;">Apply</button>
-                            </div>
+                            <div style="font-weight: 600; margin-bottom: 5px; color: #4caf50;">Suggested Fix:</div>
                             <div class="code-after-content full-line-code">\${afterContent}</div>
+                            <div class="code-button-container">
+                                <button id="\${applyButtonId}" class="apply-fix-button" data-issue="\${escapeHtmlAttribute(JSON.stringify(issue))}">Apply</button>
+                            </div>
                         </div>
                     \`;
                 }
