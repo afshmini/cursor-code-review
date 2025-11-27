@@ -14,8 +14,7 @@
     "vscode": "^1.80.0"
   },
   "categories": [
-    "Other",
-    "Code Reviewers"
+    "Other"
   ],
   "activationEvents": [
     "onCommand:cursorCodeReview.startReview"
